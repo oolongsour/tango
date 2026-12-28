@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>행정서사 단어 (행정법 민법)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="행정서사 단어">
+<meta name="theme-color" content="#0b7f86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#17181c;--mute:#5d6068;--line:#dfe1e5;--soft:#f3f5f6;--slot:#e6eaec;--teal:#0b7f86;--fill:#0b7f86;--tint:#dff1f1;--again:#b4470f;--sel:#17181c;--selt:#fff;--card:#fff;--bar:#c3d5d6;--pill:#b9cfd1}
+:root[data-dark]{color-scheme:dark;--bg:#15181a;--ink:#eef0f1;--mute:#a5abb1;--line:#33393d;--soft:#1f2427;--slot:#2d3438;--teal:#4fc3ca;--fill:#0f8990;--tint:#173436;--again:#ff9d66;--sel:#e4e7e9;--selt:#15181a;--card:#23292c;--bar:#2f4a4c;--pill:#3d5b5e}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%;overflow:hidden}
+[lang=ja]{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;word-break:normal}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.v{height:100%;max-width:860px;margin:auto;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.gut{padding-left:max(16px,min(4.6vw,38px));padding-right:max(16px,min(4.6vw,38px))}
+
+/* 첫 화면 */
+.top{padding-top:max(16px,min(3.4vh,34px));padding-bottom:max(12px,min(2vh,22px));border-bottom:1px solid var(--line)}
+h1{font-size:max(26px,min(4.4vw,36px));line-height:1.2}
+.top p{color:var(--mute)}
+.r{position:relative;display:grid;grid-template-columns:max(74px,min(14vw,118px)) minmax(0,1fr) auto;align-items:center;min-height:84px;border-bottom:1px solid var(--line)}
+.r.now{min-height:124px}.r.now,.r.fin{background:var(--tint)}
+.go{position:absolute;top:0;left:0;width:100%;height:100%}
+.r b{font-size:max(20px,min(3vw,25px))}.r span{font-size:max(17px,min(2.5vw,21px))}.r small{font-size:max(15px,min(2.1vw,18px));color:var(--mute);margin-left:10px;white-space:nowrap}
+.bar{height:9px;border-radius:9px;background:var(--slot);overflow:hidden;margin-top:9px;max-width:330px}.bar i{display:block;height:100%;background:var(--teal)}
+.now .bar{background:var(--bar)}
+.n{position:relative;font-size:max(18px,min(2.7vw,22px));font-weight:700;min-height:46px;padding:0 17px;border:2px solid var(--pill);border-radius:24px;background:var(--bg)}
+.fin .n{color:var(--teal)}
+.n0{font-size:max(17px,min(2.6vw,21px));color:var(--mute);padding-right:19px;pointer-events:none}
+.note{color:var(--mute);padding-top:22px;padding-bottom:22px}
+.tabs{flex:none;height:84px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;color:var(--mute)}.tabs svg{margin-bottom:4px}.tabs [aria-current]{color:var(--teal);font-weight:700}
+
+/* 단어 화면 */
+.hd{flex:none;height:max(56px,min(7.6vh,84px));padding-left:max(8px,min(2.4vw,22px));padding-right:max(14px,min(3.4vw,30px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:max(16px,min(2.5vw,21px));font-variant-numeric:tabular-nums}
+.hd b{font-size:max(17px,min(2.8vw,23px))}.hd>:last-child{text-align:right}
+.back span{margin-left:8px}.back{display:flex;align-items:center;height:48px;padding-right:12px;justify-self:start}
+.pb{flex:none;height:7px;background:var(--line)}.pb i{display:block;height:100%;background:var(--teal)}
+.wd{flex:1;overflow-y:auto;display:grid;grid-template-rows:auto 1fr auto;padding-top:max(8px,min(1.8vh,22px));padding-bottom:0}
+.no{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:max(16px,min(2.4vw,20px))}
+.star{width:52px;height:48px;display:flex;align-items:center;justify-content:center;margin-right:-10px;color:var(--mute)}.star[aria-pressed=true]{color:var(--teal)}.star[aria-pressed=true] svg{fill:currentColor}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px;padding-bottom:6px;text-align:center}
+.w{font-size:max(30px,min(min(14.5vw,11vh,calc(min(86vw,780px)/var(--n,1))),112px));white-space:nowrap;font-weight:700;line-height:1.2}
+.slot{display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer}
+.y{font-size:min(max(23px,min(min(4.5vw,3.6vh),36px)),calc(min(86vw,780px)/var(--n,1)));white-space:nowrap;font-weight:500;height:1.5em;margin-top:.25em}
+.k{font-size:max(21px,min(min(4vw,3.2vh),31px));font-weight:700;height:1.5em;margin-top:.2em}
+.m{font-size:max(17px,min(min(2.8vw,2.4vh),22px));min-height:1.5em;color:var(--ink)}
+.hide{display:block;width:190px;height:.95em;border-radius:8px;background:var(--slot)}
+.say svg{margin-right:10px}.say{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--teal);border-radius:27px;color:var(--teal);font-size:max(16px,min(2.4vw,20px));font-weight:700;background:var(--bg);white-space:nowrap}
+.say.on{background:var(--teal);color:var(--bg)}
+.mid .say{margin-top:max(6px,min(1.4vh,16px))}
+.ex{background:var(--soft);border-radius:20px;padding:max(12px,min(1.9vh,22px)) max(16px,min(3.4vw,28px))}
+.ex header{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:max(15px,min(2.2vw,19px))}.ex .say{min-height:46px}
+.jp{font-size:max(20px,min(min(4vw,3.3vh),33px));line-height:1.55;font-weight:500;margin-top:max(6px,min(1vh,12px));word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere;line-break:strict;display:grid;align-items:center}
+.jp p{grid-area:1/1}.no-see{visibility:hidden}.jp span{white-space:nowrap}.jp i{font-style:normal;font-weight:500;font-size:.86em;letter-spacing:-.02em;color:var(--ink)}
+.jp u{text-decoration:none;font-weight:700;color:var(--teal);box-shadow:inset 0 -3px var(--teal)}
+.ko{font-size:max(17px,min(2.8vw,23px));min-height:1.5em;margin-top:max(4px,min(1vh,14px));display:flex;align-items:center}.ko .hide{width:min(380px,70%)}
+.btn{flex:none;display:grid;grid-template-columns:1fr 1fr;grid-gap:max(8px,min(1.3vh,14px));gap:max(8px,min(1.3vh,14px));padding-top:max(12px,min(2vh,22px));padding-bottom:max(14px,min(2.6vh,30px));padding-left:max(16px,min(3.6vw,30px));padding-right:max(16px,min(3.6vw,30px))}
+.btn button{height:max(56px,min(7.4vh,82px));border-radius:18px;font-size:max(19px,min(3vw,25px));font-weight:700;border:2px solid var(--line);background:var(--bg)}
+.btn button:active,.pop button:active{opacity:.7}
+.btn [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--selt)}
+.btn .a{border-color:var(--again);color:var(--again)}.btn .o{background:var(--fill);border-color:var(--fill);color:#fff}
+@media(orientation:landscape) and (min-height:901px){.w{font-size:max(30px,min(min(8.6vh,calc(780px/var(--n,1))),92px))}}
+@media(orientation:landscape) and (min-width:900px) and (max-height:900px){
+.v.study{max-width:1240px}.study .wd{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;align-items:center}.study .no{grid-column:1/-1}
+.study .btn{grid-template-columns:repeat(4,1fr)}.y{font-size:min(max(23px,min(3.6vh,36px)),calc(41vw/var(--n,1)))}.w{font-size:max(30px,min(min(8.4vw,15vh,calc(40vw/var(--n,1))),104px))}.jp{font-size:max(21px,min(2.75vw,32px))}}
+
+/* 내 단어장, 설정 */
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;grid-gap:4px 6px;gap:4px 6px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.li strong{font-size:27px;margin-right:12px}.li span{font-size:18px}.li p{font-size:17px}.li p b{margin-right:10px}.li .x{font-size:18px;color:var(--mute);margin-top:2px}
+.ic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--teal)}
+.set{padding-top:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}.set h2{font-size:20px}.set p{color:var(--mute);margin:2px 0 12px}
+.seg{display:flex;flex-wrap:wrap;margin-bottom:-10px}.seg>*{margin:0 10px 10px 0}.seg button,.seg label{min-height:50px;padding:0 20px;border:2px solid var(--line);border-radius:14px;font-weight:700;display:inline-flex;align-items:center;cursor:pointer}.seg [aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--selt)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+
+/* 팝업 */
+.dim{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(20,22,26,.5);display:grid;place-items:center;padding:20px;z-index:5}
+.pop{width:min(440px,100%);background:var(--card);border-radius:24px;text-align:center;overflow:hidden}
+.pop h2{font-size:max(23px,min(3.4vw,28px));padding:36px 20px 0}.pop p{font-size:max(18px,min(2.6vw,22px));color:var(--mute);margin:8px 20px 30px}
+.pop ul{list-style:none;margin:20px 40px 28px;border-top:1px solid var(--line);max-height:50vh;overflow-y:auto}.pop li{display:flex;justify-content:space-between;align-items:center;min-height:62px;border-bottom:1px solid var(--line);font-size:22px}.pop li b{font-size:25px}
+.pop button{width:100%;height:78px;border-top:1px solid var(--line);font-size:26px;font-weight:700;color:var(--teal)}.pop button:focus-visible{outline-offset:-5px;border-radius:0 0 24px 24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--sel);color:var(--selt);padding:14px 22px;border-radius:16px;width:max-content;max-width:calc(100% - 32px);z-index:6}
+.box{width:100%;height:150px;margin-top:4px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.4 monospace;word-break:break-all;-webkit-user-select:text;user-select:text}
+.pop .in{padding:0 20px 22px}.pop .in p{margin:8px 0 14px;font-size:18px}
+.pick{background:var(--fill);border-color:var(--fill)!important;color:#fff}.set .bar{height:12px;margin-top:16px}.set h2+p{margin-bottom:14px}
+</style>
+</head>
+<body>
+<div id="app" style="height:100%"><p class="gut" style="padding-top:40px">기록을 불러오는 중이에요.</p></div>
+<div id="over"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+// W = 단어(번호 순서), D = Day 표, env.load(p) = 소리 묶음 {이름: Blob}. env.off = 인터넷 없이 쓰는 앱(tools/app/offline.js). 구버전 아이패드용: ?. ??= clamp() inset 은 쓰지 않는다(clamp는 obuild.py가 바꾼다).
+function start(W,D,env){
+const $=i=>document.getElementById(i), app=$('app'), over=$('over');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const svg=(n,p,x='')=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"${x}>${p}</svg>`;
+const I={say:svg(26,'<path d="M4 9.5v5h3.5l4.500 4v-13l-4.500 4zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),star:svg(30,'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>'),back:svg(30,'<path d="M15 5l-7 7 7 7"/>'),
+ list:svg(28,'<path d="M4 6h16M4 12h16M4 18h16"/>'),set:svg(28,'<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.600"/><circle cx="8" cy="16" r="2.600"/>')};
+const line=(t,read)=>esc(t).replace(/([ぁ-んァ-ヶー、」}]\]?)(\[?「?[一-龥々])/g,'$1\u200b$2').replace(/([一-龥々]+)\{(.+?)\}/g,read?'<span>$1<i>($2)</i></span>':'$1').replace(/\[(.+?)\]/,'<u>$1</u>');   // 읽기는 회독 앱처럼 한자 옆 괄호에: 処分(しょぶん)
+
+/* ---------- 기록 ---------- 누를 때마다 이 기기에 저장하고, 링크로 열었을 때는 내 계정 저장소에도 넣는다. */
+const KEY='gyosei-words-v1', blank=()=>({v:1,at:0,days:{},stars:[],mode:'',auto:false,last:0});
+const num=(x,hi)=>Number.isFinite(+x)&&+x>=0?Math.min(+x,hi):0;
+function clean(o){                                                          // 밖에서 온 기록은 숫자만 골라 받는다
+  if(!o||o.v!==1) return null;
+  const s=blank(), ok=(a,lo,hi)=>[...new Set((Array.isArray(a)?a:[]).map(Number))].filter(n=>Number.isInteger(n)&&n>=lo&&n<=hi);
+  s.at=num(o.at,9e15); s.stars=ok(o.stars,1,W.length); s.mode=['light','dark'].includes(o.mode)?o.mode:''; s.auto=o.auto===true; s.last=num(o.last,D.length);
+  for(const [d,a,b] of D){ const x=o.days&&o.days[d]; if(!x) continue;
+    const y=s.days[d]={times:(Array.isArray(x.times)?x.times:[]).map(t=>num(t,1e6)),cur:null}, c=x.cur;
+    if(c){ const q=ok(c.q,a,b); if(q.length) y.cur={q,i:Math.min(Math.floor(num(c.i,b)),q.length),again:ok(c.again,a,b),sec:num(c.sec,1e6)}; } }
+  return s;
+}
+const local=()=>{try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
+let S=[local(),clean(env.first)].filter(Boolean).sort((a,b)=>b.at-a.at)[0]||blank(), had=S.at>0, ref=null, busy=false, dirty=false, warned=false, moved=false;
+function keep(cloud=true){ S.at=Date.now(); if(cloud) moved=false; try{localStorage.setItem(KEY,JSON.stringify(S))}catch{} if(env.save) env.save(S); if(cloud) push(); }
+async function push(){
+  if(!ref) return; if(busy){dirty=true;return} busy=true;
+  try{ do{dirty=false; await ref.set(JSON.parse(JSON.stringify(S)));}while(dirty); warned=false; }
+  catch{ if(!warned) toast('기록을 저장하지 못했어요. 인터넷 연결을 확인해 주세요.'); warned=true; }
+  busy=false;
+}
+const day=d=>S.days[d]||(S.days[d]={times:[],cur:null});
+const known=c=>c.q.length-c.i+c.again.length;                               // 아직 모르는 단어 수
+const root=document.documentElement, night=window.matchMedia('(prefers-color-scheme: dark)');
+const mode=()=>{ (S.mode||root.dataset.theme||(night.matches?'dark':'light'))==='dark'?root.setAttribute('data-dark',''):root.removeAttribute('data-dark') };
+night.addEventListener?night.addEventListener('change',mode):night.addListener(mode); new MutationObserver(mode).observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- 소리 ---------- 앱 안에 든 소리(snd/묶음.json, 20개 단어씩)를 미리 불러 두었다가 튼다. w번호 = 단어, e번호 = 예문 */
+const au=new Audio(), got=new Map(), urls=new Map(), packs=new Map(); let want='', web=false, ac=null, src=null;
+const pack=n=>{ const p=Math.ceil(n/20); if(!packs.has(p)) packs.set(p,env.load(p).then(o=>{ for(const k in o) got.set(k,o[k]) }).catch(()=>packs.delete(p))); return packs.get(p) };
+const ahead=(q,i)=>q.slice(i,i+8).forEach(pack);                             // 지금 단어와 다음 일곱 단어의 묶음
+const off=()=>document.querySelectorAll('.say.on').forEach(e=>e.classList.remove('on')), hush=()=>{ want=''; au.pause(); if(src){ src.onended=null; try{src.stop()}catch{} src=null } off() };
+au.addEventListener('ended',off);
+function webplay(f){                                                        // <audio>가 못 트는 기기에서는 Web Audio로 튼다(옛 사파리는 콜백 방식)
+  const C=window.AudioContext||window.webkitAudioContext; if(!C) return Promise.reject(new Error('소리')); ac=ac||new C(); if(ac.resume) ac.resume();
+  return new Promise((ok,no)=>{ const r=new FileReader(); r.onerror=no; r.onload=()=>ac.decodeAudioData(r.result,ok,no); r.readAsArrayBuffer(got.get(f)); })
+    .then(b=>{ if(want!==f) return; if(ac.state==='suspended') throw new Error('잠김'); src=ac.createBufferSource(); src.buffer=b; src.connect(ac.destination); src.onended=off; src.start(0); });
+}
+async function speak(f,b){
+  hush(); want=f; if(!got.has(f)) await pack(+f.slice(1)); if(want!==f) return;
+  if(!got.has(f)) return toast(env.off?'소리를 읽지 못했어요. 앱을 닫았다가 다시 열어 주세요.':'소리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+  if(b) b.classList.add('on');
+  try{ if(web) await webplay(f); else{ if(!urls.has(f)) urls.set(f,URL.createObjectURL(got.get(f))); au.src=urls.get(f); await au.play(); } }
+  catch(e){ if(want!==f||(e&&e.name==='AbortError')) return; if(!web&&!(e&&e.name==='NotAllowedError')) web=true; off(); toast('소리가 시작되지 않았어요. 한 번 더 눌러 주세요.'); }
+}
+let tt=0; function toast(t){ $('toast').textContent=t; $('toast').hidden=false; clearTimeout(tt); tt=setTimeout(()=>$('toast').hidden=true,3600); }
+
+/* ---------- 화면 ---------- */
+let view='home', cur=0, showY=false, showK=false;                           // cur = 지금 공부하는 Day
+const mins=s=>s<60?`${Math.max(1,Math.round(s))}초`:`${Math.round(s/60)}분`, clock=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const tabs=t=>`<nav class="tabs">${[['home',I.list,'Day'],['mine',I.star,'내 단어장'],['set',I.set,'설정']].map(([k,i,n])=>`<button data-go="${k}"${k===t?' aria-current="page"':''}>${i}${n}</button>`).join('')}</nav>`;
+function home(){
+  return `<main class="v"><div class="top gut"><h1>행정서사 단어 (행정법 민법)</h1><p>전체 ${W.length}개 (Day 1~${D.length})</p></div><div class="scroll">${D.map(([d,a,b,full])=>{
+    const {times,cur:c}=day(d), t=times.length, all=b-a+1, k=c?all-known(c):0;
+    return `<div class="r gut ${c?'now':S.last===d&&t?'fin':''}"><button class="go" data-day="${d}" aria-label="Day ${d} ${c?'이어서 하기':'시작하기'}"></button><b>Day ${d}</b><div><span>${a}~${b}</span>${c?`<small>알고있음 ${k} / ${all}</small><div class="bar"><i style="width:${k/all*100}%"></i></div>`:full?'<small>처음부터 전체</small>':''}</div>${t?`<button class="n" data-time="${d}" aria-label="Day ${d} 걸린 시간 보기">${t}회독</button>`:'<span class="n0">0회독</span>'}</div>`}).join('')}</div>${tabs('home')}</main>`;
+}
+function study(){
+  const c=day(cur).cur, i=Math.min(c.i,c.q.length-1), w=W[c.q[i]-1], n=c.q[i], on=S.stars.includes(n);
+  ahead(c.q,i); const top=w.h||w.m, sub=w.h?w.m:'', hide='<i class="hide"></i>';
+  return `<main class="v study"><div class="hd"><button class="back" data-go="home" aria-label="첫 화면으로">${I.back}<span id="clock">${clock(c.sec)}</span></button><b>Day ${cur} · ${day(cur).times.length+1}회독째</b><span>${i+1} / ${c.q.length}</span></div><div class="pb"><i style="width:${(i+1)/c.q.length*100}%"></i></div>
+  <div class="wd gut"><div class="no"><span>No. ${n}</span><button class="star" data-star="${n}" aria-pressed="${on}" aria-label="내 단어장에 넣기">${I.star}</button></div>
+  <div class="mid"><div class="w" lang="ja" style="--n:${w.w.length}">${esc(w.w)}</div><div class="slot y" lang="ja" data-show="y" style="--n:${w.y.length}">${showY?esc(w.y):hide}</div><div class="slot k" data-show="k">${showK?esc(top):hide}</div><div class="slot m" data-show="k">${showK?esc(sub):''}</div><button class="say" data-say="w">${I.say}단어 듣기</button></div>
+  <div class="ex"><header><span>예문 · ${esc(w.q)}</span><button class="say" data-say="e">${I.say}예문 듣기</button></header><div class="jp" lang="ja"><p${showY?' class="no-see" aria-hidden="true"':''}>${line(w.e)}</p><p${showY?'':' class="no-see" aria-hidden="true"'}>${line(w.e,true)}</p></div><div class="ko">${showK?esc(w.x):hide}</div></div></div>
+  <div class="btn"><button data-show="k" aria-pressed="${showK}">한국어</button><button data-show="y" aria-pressed="${showY}" lang="ja">ひらがな</button><button class="a" data-ans="0">공부하겠음</button><button class="o" data-ans="1">알고있음</button></div></main>`;
+}
+const mine=()=>`<main class="v"><div class="top gut"><h1>내 단어장</h1><p>별을 누른 단어 ${S.stars.length}개</p></div><div class="scroll gut">${S.stars.length?[...S.stars].sort((a,b)=>a-b).map(n=>{const w=W[n-1];return `<div class="li"><div><strong lang="ja">${esc(w.w)}</strong><span lang="ja">${esc(w.y)}</span><p>${w.h?`<b>${esc(w.h)}</b>`:''}${esc(w.m)}</p><p class="x" lang="ja">${esc(w.p)}</p></div><button class="ic" data-hear="${n}" aria-label="${esc(w.w)} 듣기">${I.say}</button><button class="star" data-star="${n}" aria-pressed="true" aria-label="내 단어장에서 빼기">${I.star}</button></div>`}).join(''):'<p class="note">아직 비어 있어요. 단어 화면 오른쪽 위의 별을 누르면 여기에 모여요.</p>'}</div>${tabs('mine')}</main>`;
+const seg=(k,v,o)=>`<div class="seg">${o.map(([x,n])=>`<button data-${k}="${x}" aria-pressed="${String(v)===x}">${n}</button>`).join('')}</div>`;
+const sett=()=>`<main class="v"><div class="top gut"><h1>설정</h1></div><div class="scroll gut"><section class="set"><h2>화면 색</h2><p>밤에는 어두운 화면이 눈이 덜 부셔요.</p>${seg('mode',S.mode,[['','아이패드와 같게'],['light','밝게'],['dark','어둡게']])}</section>
+  <section class="set"><h2>단어 소리 자동으로 듣기</h2><p>다음 단어로 넘어갈 때마다 단어를 읽어 줘요.</p>${seg('auto',S.auto,[['false','끄기'],['true','켜기']])}<p style="margin:12px 0 0">목소리 <span lang="ja">VOICEVOX:四国めたん、VOICEVOX:玄野武宏、VOICEVOX:春日部つむぎ、VOICEVOX:剣崎雌雄</span></p></section>
+  <section class="set"><h2>기록 백업</h2><p>회독 수, 걸린 시간, 하던 곳, 내 단어장을 파일로 저장해요.</p><div class="seg"><button data-act="save">백업 파일 만들기</button><label>백업 불러오기<input id="file" type="file" ${env.off?'':' accept=".json,application/json"'}></label>${env.off?'<button data-act="paste">백업 글 붙여 넣기</button>':''}</div></section>${env.sett?env.sett():''}</div>${tabs('set')}</main>`;
+function draw(){ app.innerHTML={home,study,mine,set:sett}[view](); mode(); if(view==='home'&&S.last>3){ const g=app.querySelector(`[data-day="${S.last}"]`), s=app.querySelector('.scroll'); if(g) s.scrollTop+=g.getBoundingClientRect().top-s.getBoundingClientRect().top-s.clientHeight/2+60; } }   // Day가 많아서, 마지막에 하던 Day가 보이게 연다
+function popup(title,body,then){
+  over.innerHTML=`<div class="dim"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt">${title}</h2>${body}<button>확인</button></div></div>`;
+  const b=over.querySelector('button'); b.onclick=()=>{over.innerHTML='';if(then) then()}; b.focus({preventScroll:true});
+}
+
+/* ---------- 회독 ---------- */
+function open(d){
+  const x=day(d), [,a,b]=D[d-1]; cur=d; view='study'; showY=showK=false; S.last=d;
+  if(!x.cur) x.cur={q:Array.from({length:b-a+1},(_,i)=>a+i),i:0,again:[],sec:0};
+  keep(); draw(); if(x.cur.i>=x.cur.q.length) ended(); else if(S.auto) speak('w'+x.cur.q[x.cur.i]);
+}
+function answer(ok){
+  const x=day(cur), c=x.cur; if(over.firstChild||c.i>=c.q.length) return;
+  if(!ok) c.again.push(c.q[c.i]); c.i++; showY=showK=false; hush();
+  if(c.i>=c.q.length&&!c.again.length){ x.times.push(Math.round(c.sec)); x.cur=null; view='home'; keep(); return draw(); }  // 모두 알고있음 → 첫 화면
+  keep(); if(c.i>=c.q.length) return ended(); draw(); if(S.auto) speak('w'+c.q[c.i]);
+}
+function ended(){ const c=day(cur).cur;                                      // 한 번 다 봤고 남은 단어가 있다
+  popup('모든 단어가 끝났어요',`<p>공부하겠음 ${c.again.length}개</p>`,()=>{ c.q=c.again; c.again=[]; c.i=0; showY=showK=false; keep(); draw(); if(S.auto) speak('w'+c.q[0]); });
+}
+let t0=performance.now(), tick=0;
+setInterval(()=>{ const t=performance.now(), d=Math.min((t-t0)/1000,1.5); t0=t;   // 화면을 끄거나 앱을 나가면 멈춘다
+  if(view!=='study'||document.hidden||over.firstChild) return; const c=S.days[cur]&&S.days[cur].cur; if(!c) return;
+  c.sec+=d; moved=true; const e=$('clock'); if(e) e.textContent=clock(c.sec); if(++tick%5===0) keep(false); },1000);
+for(const e of ['visibilitychange','pagehide']) addEventListener(e,()=>{ if((document.hidden||e==='pagehide')&&moved) keep(); },true);
+
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go],[data-day],[data-time],[data-star],[data-show],[data-say],[data-ans],[data-hear],[data-mode],[data-auto],[data-act]'); if(!b) return; const a=b.dataset;
+  if(a.go){ if(view==='study'){hush();keep()} view=a.go; draw(); }
+  else if(a.day) open(+a.day);
+  else if(a.time) popup(`Day ${a.time} 걸린 시간`,`<ul>${day(a.time).times.map((s,i)=>`<li>${i+1}회독<b>${mins(s)}</b></li>`).join('')}</ul>`);
+  else if(a.star){ const n=+a.star; S.stars=S.stars.includes(n)?S.stars.filter(x=>x!==n):[...S.stars,n]; keep(); view==='mine'?draw():b.setAttribute('aria-pressed',S.stars.includes(n)); }
+  else if(a.show){ if(a.show==='y') showY=!showY; else showK=!showK; draw(); }
+  else if(a.say){ const c=day(cur).cur; speak(a.say+c.q[Math.min(c.i,c.q.length-1)],b); }
+  else if(a.hear) speak('w'+a.hear);
+  else if(a.ans) answer(a.ans==='1');
+  else if('mode' in a){ S.mode=a.mode; keep(); draw(); }
+  else if(a.auto){ S.auto=a.auto==='true'; keep(); draw(); }
+  else if(a.act==='save') backup();
+  else if(a.act==='paste') paste();
+});
+async function backup(){
+  const t=new Date(), name=`단어장_백업_${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}.json`, data=JSON.stringify(S);
+  const dl=CL?await claude.use('downloads'):null;
+  try{ if(dl) await dl.save({filename:name,data}); else if(CL) return toast('여기서는 파일을 만들 수 없어요.'); else if(env.ios){ if(!await env.share(name,data)) return copybox(data); } else{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([data],{type:'application/json'})); a.download=name; a.click(); } toast('백업 파일을 만들었어요.'); }
+  catch{ toast('백업 파일을 만들지 않았어요.'); }
+}
+function copybox(data){                                                     // 파일을 못 만드는 구버전 아이패드: 글을 복사해 메모 앱에 둔다
+  popup('백업 글',`<div class="in"><p>복사해서 메모 앱에 붙여 두세요. 되돌릴 때는 설정의 '백업 글 붙여 넣기'를 눌러요.</p><textarea class="box" readonly>${esc(data)}</textarea><div class="seg" style="justify-content:center;margin-top:14px"><span role="button" tabindex="0" id="cp" class="say">복사하기</span></div></div>`);
+  $('cp').onclick=()=>{ const x=over.querySelector('textarea'); x.focus(); x.setSelectionRange(0,data.length); let ok=false; try{ok=document.execCommand('copy')}catch{} toast(ok?'복사했어요. 메모 앱에 붙여 넣어 주세요.':'글을 길게 눌러 전체 선택한 뒤 복사해 주세요.'); };
+}
+function paste(){ let x=null; popup('백업 글 붙여 넣기','<div class="in"><p>메모 앱에 둔 백업 글을 여기에 붙여 넣어 주세요.</p><textarea class="box"></textarea></div>',()=>{ if(x.value.trim()) restore(x.value); }); x=over.querySelector('textarea'); }
+function restore(text){ let n=null; try{ n=clean(JSON.parse(text)); }catch{}
+  if(!n) return toast('이 앱의 백업이 아니에요.'); S=n; keep(); draw(); toast('백업한 기록을 불러왔어요.'); }
+app.addEventListener('change',e=>{ if(e.target.id!=='file'||!e.target.files[0]) return;
+  const r=new FileReader(); r.onload=()=>restore(r.result); r.onerror=()=>toast('파일을 읽지 못했어요.'); r.readAsText(e.target.files[0]); });
+
+/* ---------- 시작 ---------- */
+const CL=window.claude&&window.claude.use; let touched=false; app.addEventListener('pointerdown',()=>touched=true,{once:true}); mode();
+function lost(){                                                            // 빈 기록으로 시작해 옛 기록을 덮어쓰지 않게, 먼저 다시 불러오게 한다
+  if(app.querySelector('main')) return;
+  app.innerHTML='<main class="v gut" style="justify-content:center;gap:16px;text-align:center"><h1>저장된 기록을 못 불러왔어요</h1><p>인터넷 연결을 확인하고 다시 불러와 주세요.</p><div class="seg" style="justify-content:center"><button aria-pressed="true" id="again">다시 불러오기</button><button id="fresh">기록 없이 시작하기</button></div></main>';
+  $('again').onclick=()=>location.reload(); $('fresh').onclick=()=>draw();
+}
+if(had||!CL) draw();
+(async()=>{
+  if(!CL) return;
+  const late=setTimeout(lost,12000);
+  try{ const db=await claude.use('db'); if(!db) lost(); else{ const r=db.doc('progress/main'), s=await r.get(), o=s.exists?clean(s.data()):null;
+      if(s.metadata&&s.metadata.fromCache&&!s.exists) throw 0;
+      if(o&&o.at>S.at&&!(touched&&S.at)){ S=o; view='home'; over.innerHTML=''; draw(); }
+      ref=r; if(!app.querySelector('main')||$('again')) draw(); if(S.at&&(!o||S.at>o.at)) push(); } }
+  catch{ had?toast('인터넷에 있는 기록을 못 불러왔어요. 이 기기의 기록으로 이어 갈게요.'):lost(); }
+  clearTimeout(late);
+})();
+}
+/* 인터넷 없이 쓰는 앱의 시작 부분. 이 화면 틀에는 단어·예문·소리가 없다: 사용자가 고른 파일을 이 기기의 IndexedDB에 넣고, 다음부터는 거기서 읽는다.
+   파일 모양: "GYOSEI1\n"(8바이트) + 머리말 길이(uint32 LE) + 머리말 JSON {made,W,D,first,packs:[[위치,길이,[[이름,길이]…]]…],size} + mp3 들 */
+(function(){
+const app=document.getElementById('app'), ua=navigator.userAgent;
+const ios=/iP(ad|hone|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let db=null, info=null, ready=false;
+
+/* ---------- 저장소 ---------- iPadOS 14에는 indexedDB.open이 대답하지 않는 버그가 있어 다시 부른다 */
+function opendb(){ return new Promise((ok,no)=>{
+  let done=false, n=0;
+  const go=()=>{ if(done) return; if(++n>6){ done=true; return no(new Error('저장소가 열리지 않아요')); }
+    let r; try{ r=indexedDB.open('gyosei-words',1) }catch(e){ done=true; return no(e); }
+    r.onupgradeneeded=()=>r.result.createObjectStore('kv');
+    r.onsuccess=()=>{ if(done) return r.result.close(); done=true; db=r.result; db.onclose=()=>db=null; db.onversionchange=()=>{ db.close(); db=null; }; ok(db); };
+    r.onerror=()=>{ if(!done&&n>=3){ done=true; no(r.error); } };
+    setTimeout(go,1500); };
+  go(); }); }
+function once(write,fn){ return (db?Promise.resolve(db):opendb()).then(d=>new Promise((ok,no)=>{
+  const t=d.transaction('kv',write?'readwrite':'readonly'), r=fn(t.objectStore('kv'));
+  t.oncomplete=()=>ok(r.result); t.onabort=t.onerror=()=>no(t.error||r.error||new Error('저장하지 못했어요')); })); }
+const kv=(write,fn)=>once(write,fn).catch(e=>{ if(e&&e.name==='QuotaExceededError') throw e; db=null; return once(write,fn); });   // 앱이 뒤로 갔다 오면 연결이 끊길 수 있다
+const get=k=>kv(false,s=>s.get(k)), put=(k,v)=>kv(true,s=>s.put(v,k));
+
+/* ---------- 단어 파일 넣기 ---------- */
+const read=(f,a,b,text)=>new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=()=>no(new Error('파일을 읽지 못했어요.')); r[text?'readAsText':'readAsArrayBuffer'](f.slice(a,b)); });
+async function load(f,step){
+  const h=f.size>12?new DataView(await read(f,0,12)):null; let mark=''; if(h) for(let i=0;i<8;i++) mark+=String.fromCharCode(h.getUint8(i));
+  if(mark!=='GYOSEI1\n') throw new Error('단어 파일이 아니에요. 이름이 단어장_내용으로 시작하는 파일을 골라 주세요.');
+  const n=h.getUint32(8,true), o=JSON.parse(await read(f,12,12+n,true)), base=12+n;
+  if(f.size!==base+o.size) throw new Error('파일이 끝까지 받아지지 않았어요. 드라이브에서 다시 받아 주세요.');
+  for(let p=0;p<o.packs.length;p++){ const [at,len,list]=o.packs[p]; await put('snd'+(p+1),{list,b:await read(f,base+at,base+at+len)}); step((p+1)/o.packs.length); }
+  info={made:o.made,W:o.W,D:o.D,first:o.first||null}; await put('words',info);                       // 소리까지 다 들어간 다음에 적는다
+  if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+}
+async function pick(input,bar,msg){
+  const f=input.files[0]; if(!f) return; input.disabled=true; msg.textContent='넣는 중이에요. 화면을 끄지 말아 주세요.'; bar.parentNode.hidden=false;
+  try{ await load(f,x=>bar.style.width=x*100+'%'); location.reload(); }
+  catch(e){ input.disabled=false; input.value=''; bar.parentNode.hidden=true; msg.textContent=e&&e.name==='QuotaExceededError'?'아이패드 저장 공간이 모자라요. 공간을 비운 뒤 다시 해 주세요.':(e&&e.message)||'파일을 넣지 못했어요.'; }
+}
+const picker='<div class="seg"><label class="pick">단어 파일 고르기<input type="file" data-pick></label></div><div class="bar" hidden style="max-width:none"><i style="width:0"></i></div><p data-msg role="status" style="margin-top:12px"></p>';
+document.addEventListener('change',e=>{ const t=e.target; if(!t.hasAttribute('data-pick')) return; const s=t.closest('section'); pick(t,s.querySelector('.bar i'),s.querySelector('[data-msg]')); });
+
+/* ---------- 처음 화면 ---------- */
+const page=(h,b)=>{ app.innerHTML=`<main class="v"><div class="top gut"><h1>행정서사 단어 (행정법 민법)</h1><p>${h}</p></div><div class="scroll gut">${b}</div></main>`; };
+function first(){ page('먼저 홈 화면에 추가해 주세요.',`<section class="set"><h2>1. 홈 화면에 추가</h2><p>사파리의 공유 버튼(네모에서 화살표가 위로 나온 모양)을 누르고 '홈 화면에 추가'를 골라요.</p><h2>2. 홈 화면의 아이콘으로 열기</h2><p>이 사파리 화면은 닫고, 새로 생긴 아이콘을 눌러 주세요. 단어 파일은 거기서 넣어요.</p></section><section class="set"><p>홈 화면 앱과 사파리는 저장하는 곳이 서로 달라요. 여기서 넣은 파일과 기록은 홈 화면 앱에 보이지 않아요.</p><div class="seg"><button id="here">그래도 여기서 쓰기</button></div></section>`); document.getElementById('here').onclick=setup; }
+function setup(){ page('처음 한 번만 단어 파일을 넣어요.',`<section class="set"><h2>단어 파일 넣기</h2><p>구글 드라이브에서 받은 '단어장_내용' 파일을 골라 주세요. 단어와 예문, 소리가 이 기기 안에만 저장돼요.</p>${picker}</section><section class="set"><h2>인터넷 없이 쓰기</h2><p data-net>${net()}</p></section>`); }
+const net=()=>!('serviceWorker' in navigator)?'이 기기에서는 앱을 열 때 인터넷이 필요해요.':ready?'준비가 끝났어요. 비행기 모드에서도 열려요.':'준비하는 중이에요. 인터넷에 연결된 채로 잠깐 기다려 주세요.';
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); navigator.serviceWorker.ready.then(()=>{ ready=true; const e=document.querySelector('[data-net]'); if(e) e.textContent=net(); }); }
+
+/* ---------- 앱 열기 ---------- */
+let saving=Promise.resolve();
+const env={off:true,ios,first:null,
+  load:p=>get('snd'+p).then(o=>{ if(!o) throw new Error('없음'); const r={}; let a=0; for(const [k,n] of o.list){ r[k]=new Blob([o.b.slice(a,a+n)],{type:'audio/mpeg'}); a+=n; } return r; }),
+  save:s=>{ const c=JSON.parse(JSON.stringify(s)); saving=saving.then(()=>put('progress',c)).catch(()=>{}); },                  // localStorage가 지워질 때를 위한 두 번째 사본
+  share:async(name,data)=>{ try{ const f=new File([data],name,{type:'application/json'}); if(!navigator.canShare||!navigator.canShare({files:[f]})) return false; await navigator.share({files:[f]}); return true; }catch(e){ if(e&&e.name==='AbortError') throw e; return false; } },
+  sett:()=>`<section class="set"><h2>인터넷 없이 쓰기</h2><p data-net>${net()}</p></section><section class="set"><h2>단어 파일</h2><p>지금 단어 파일은 ${String(info.made).replace(/[^0-9-]/g,'')}에 만든 것이에요. 새 파일을 넣어도 회독 기록은 그대로 남아요.</p>${picker}</section>`};
+(async()=>{
+  try{ info=await get('words'); if(info){ const p=await get('progress').catch(()=>null); env.first=p||info.first; return start(info.W,info.D,env); } }
+  catch(e){ page('저장된 단어를 읽지 못했어요.','<section class="set"><p>앱을 완전히 닫았다가 다시 열어 주세요. 사파리의 개인정보 보호 브라우징에서는 저장이 안 될 수 있어요.</p><div class="seg"><button onclick="location.reload()">다시 열기</button></div></section>'); return; }
+  ios&&!home?first():setup();
+})();
+})();
+
+</script>
+</body>
+</html>
