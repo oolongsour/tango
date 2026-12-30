@@ -93,6 +93,7 @@ h1{font-size:max(26px,min(4.4vw,36px));line-height:1.2}
 .pop button{width:100%;height:78px;border-top:1px solid var(--line);font-size:26px;font-weight:700;color:var(--teal)}.pop button:focus-visible{outline-offset:-5px;border-radius:0 0 24px 24px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--sel);color:var(--selt);padding:14px 22px;border-radius:16px;width:max-content;max-width:calc(100% - 32px);z-index:6}
 .box{width:100%;height:150px;margin-top:4px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.4 monospace;word-break:break-all;-webkit-user-select:text;user-select:text}
+.pop .two{display:flex}.pop .two button{width:50%}.pop .two button:first-child{color:var(--ink);border-right:1px solid var(--line)}.pop .two .bad{color:var(--again)}
 .pop .in{padding:0 20px 22px}.pop .in p{margin:8px 0 14px;font-size:18px}
 .pick{background:var(--fill);border-color:var(--fill)!important;color:#fff}.set .bar{height:12px;margin-top:16px}.set h2+p{margin-bottom:14px}
 </style>
@@ -180,7 +181,8 @@ const mine=()=>`<main class="v"><div class="top gut"><h1>내 단어장</h1><p>�
 const seg=(k,v,o)=>`<div class="seg">${o.map(([x,n])=>`<button data-${k}="${x}" aria-pressed="${String(v)===x}">${n}</button>`).join('')}</div>`;
 const sett=()=>`<main class="v"><div class="top gut"><h1>설정</h1></div><div class="scroll gut"><section class="set"><h2>화면 색</h2><p>밤에는 어두운 화면이 눈이 덜 부셔요.</p>${seg('mode',S.mode,[['','아이패드와 같게'],['light','밝게'],['dark','어둡게']])}</section>
   <section class="set"><h2>단어 소리 자동으로 듣기</h2><p>다음 단어로 넘어갈 때마다 단어를 읽어 줘요.</p>${seg('auto',S.auto,[['false','끄기'],['true','켜기']])}<p style="margin:12px 0 0">목소리 <span lang="ja">VOICEVOX:四国めたん、VOICEVOX:玄野武宏、VOICEVOX:春日部つむぎ、VOICEVOX:剣崎雌雄</span></p></section>
-  <section class="set"><h2>기록 백업</h2><p>회독 수, 걸린 시간, 하던 곳, 내 단어장을 파일로 저장해요.</p><div class="seg"><button data-act="save">백업 파일 만들기</button><label>백업 불러오기<input id="file" type="file" ${env.off?'':' accept=".json,application/json"'}></label>${env.off?'<button data-act="paste">백업 글 붙여 넣기</button>':''}</div></section>${env.sett?env.sett():''}</div>${tabs('set')}</main>`;
+  <section class="set"><h2>기록 백업</h2><p>회독 수, 걸린 시간, 하던 곳, 내 단어장을 파일로 저장해요.</p><div class="seg"><button data-act="save">백업 파일 만들기</button><label>백업 불러오기<input id="file" type="file" ${env.off?'':' accept=".json,application/json"'}></label>${env.off?'<button data-act="paste">백업 글 붙여 넣기</button>':''}</div></section>${env.sett?env.sett():''}
+  <section class="set"><h2>기록 초기화</h2><p>모든 Day를 0회독으로 되돌려요. 내 단어장의 별과 설정은 그대로 남아요.</p><div class="seg"><button data-act="reset">기록 초기화</button></div></section></div>${tabs('set')}</main>`;
 function draw(){ app.innerHTML={home,study,mine,set:sett}[view](); mode(); if(view==='home'&&S.last>3){ const g=app.querySelector(`[data-day="${S.last}"]`), s=app.querySelector('.scroll'); if(g) s.scrollTop+=g.getBoundingClientRect().top-s.getBoundingClientRect().top-s.clientHeight/2+60; } }   // Day가 많아서, 마지막에 하던 Day가 보이게 연다
 function popup(title,body,then){
   over.innerHTML=`<div class="dim"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="pt"><h2 id="pt">${title}</h2>${body}<button>확인</button></div></div>`;
@@ -222,6 +224,7 @@ app.addEventListener('click',e=>{
   else if(a.auto){ S.auto=a.auto==='true'; keep(); draw(); }
   else if(a.act==='save') backup();
   else if(a.act==='paste') paste();
+  else if(a.act==='reset') reset();
 });
 async function backup(){
   const t=new Date(), name=`단어장_백업_${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}.json`, data=JSON.stringify(S);
@@ -236,6 +239,12 @@ function copybox(data){                                                     // �
 function paste(){ let x=null; popup('백업 글 붙여 넣기','<div class="in"><p>메모 앱에 둔 백업 글을 여기에 붙여 넣어 주세요.</p><textarea class="box"></textarea></div>',()=>{ if(x.value.trim()) restore(x.value); }); x=over.querySelector('textarea'); }
 function restore(text){ let n=null; try{ n=clean(JSON.parse(text)); }catch{}
   if(!n) return toast('이 앱의 백업이 아니에요.'); S=n; keep(); draw(); toast('백업한 기록을 불러왔어요.'); }
+function reset(){                                                           // 되돌릴 수 없으니 한 번 더 묻고, 취소를 먼저 고른 상태로 둔다
+  popup('기록을 초기화할까요?','<p>모든 Day의 회독 수, 걸린 시간, 하던 곳이 지워져요. 되돌릴 수 없어요.</p>');
+  over.querySelector('.pop>button').outerHTML='<div class="two"><button>취소</button><button class="bad">초기화</button></div>';
+  const [no,yes]=over.querySelectorAll('.two button'); no.onclick=()=>over.innerHTML=''; no.focus({preventScroll:true});
+  yes.onclick=()=>{ over.innerHTML=''; S.days={}; S.last=0; view='home'; keep(); draw(); toast('기록을 초기화했어요.'); };
+}
 app.addEventListener('change',e=>{ if(e.target.id!=='file'||!e.target.files[0]) return;
   const r=new FileReader(); r.onload=()=>restore(r.result); r.onerror=()=>toast('파일을 읽지 못했어요.'); r.readAsText(e.target.files[0]); });
 
